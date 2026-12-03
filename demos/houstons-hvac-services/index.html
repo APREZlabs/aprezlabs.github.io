@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Houston's HVAC Services — Houston, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ice:#E7F5FA;--navy:#102E43;--blue:#20556E;--orange:#E96D34;--line:#A9CAD8;--white:#fff;--muted:#496576;--display:"Barlow Condensed",Impact,sans-serif;--body:"Barlow",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.55 var(--body);color:var(--navy);background:var(--white)}
+a{color:inherit}:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.15rem 0;border-bottom:2px solid var(--navy)}
+.brand{font:800 1.65rem/1 var(--display);text-decoration:none;letter-spacing:.015em}
+.top nav{display:flex;align-items:center;gap:1.5rem;font-size:.95rem;font-weight:700}
+.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline}
+.lang{font:700 .9rem var(--body);color:var(--navy);background:var(--white);border:2px solid var(--navy);padding:.35rem .6rem;cursor:pointer}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.82fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding:clamp(3rem,7vw,6.5rem) 0}
+.hero h1{font:800 clamp(3.2rem,7vw,6.1rem)/.9 var(--display);letter-spacing:-.015em;max-width:11ch}
+.lead{color:var(--muted);font-size:1.16rem;max-width:48ch;margin-top:1.45rem}
+.same-day{display:inline-block;margin-top:1.55rem;border-left:5px solid var(--orange);padding:.35rem 0 .35rem .85rem;font-weight:700}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{display:inline-block;padding:.85rem 1.2rem;border:2px solid var(--navy);font-weight:700;text-decoration:none;text-align:center;line-height:1.2}
+.btn.primary{background:var(--orange);color:var(--navy);border-color:var(--orange)}.btn.primary:hover{background:#F18A57}.btn.secondary:hover{background:var(--navy);color:var(--white)}
+.rating{font-weight:700;margin-top:1.3rem}
+.dial-panel{background:var(--ice);border:2px solid var(--navy);padding:clamp(1.5rem,4vw,3rem);min-height:410px;display:grid;place-items:center;position:relative;overflow:hidden}
+.dial-panel::before,.dial-panel::after{content:"";position:absolute;width:110px;height:110px;border:1px solid var(--line)}
+.dial-panel::before{left:-45px;top:-45px}.dial-panel::after{right:-45px;bottom:-45px}
+.thermostat{width:min(310px,75vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 215deg,var(--navy) 0deg 236deg,var(--orange) 236deg 264deg,transparent 264deg 290deg,var(--line) 290deg 360deg);padding:13px;box-shadow:0 16px 0 -7px var(--line),0 22px 30px rgba(16,46,67,.16);position:relative;display:grid;place-items:center}
+.thermostat::before{content:"";position:absolute;inset:22px;background:var(--ice);border:2px solid var(--navy);border-radius:50%}
+.dial-face{z-index:1;text-align:center;line-height:1}.dial-face strong{display:block;font:800 clamp(4.6rem,12vw,7rem)/1 var(--display);font-variant-numeric:tabular-nums}.dial-face small{display:block;font-weight:700;letter-spacing:.04em;margin-top:.4rem}
+.dial-caption{position:absolute;bottom:1.3rem;left:1.5rem;right:1.5rem;display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:.5rem;font-size:.85rem;font-weight:700}
+section{padding:clamp(3.5rem,7vw,6rem) 0}
+h2{font:800 clamp(2.4rem,4.5vw,4rem)/.95 var(--display);max-width:16ch}
+.intro{color:var(--muted);margin-top:.75rem;max-width:56ch}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--navy);margin-top:2rem}
+.service{padding:1.7rem 1.5rem 1.5rem 0;border-bottom:1px solid var(--line)}.service+.service{border-left:1px solid var(--line);padding-left:1.5rem}
+.service h3,.step h3{font:700 1.65rem/1 var(--display);margin-bottom:.6rem}.service p,.step p{color:var(--muted)}
+.emergency{background:var(--navy);color:var(--white)}.emergency h2{max-width:20ch}.emergency .intro{color:#C5DAE4}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;margin-top:2.5rem;counter-reset:steps}
+.step{counter-increment:steps;border-top:2px solid var(--orange);padding:1.1rem 1rem 0 0}.step::before{content:counter(steps,decimal-leading-zero);display:block;color:var(--orange);font:800 2.6rem/1 var(--display);margin-bottom:1.1rem}.step p{color:#C5DAE4}
+.emergency .btn{margin-top:2rem;background:var(--orange);border-color:var(--orange);color:var(--navy)}.emergency .btn:hover{background:#F18A57}
+.area{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}.area-card{background:var(--ice);border-left:7px solid var(--navy);padding:2rem}.area-card strong{display:block;font:800 clamp(2.1rem,4vw,3.3rem)/1 var(--display)}.area-card span{display:block;color:var(--muted);margin-top:.7rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;border-top:2px solid var(--navy)}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.2rem;margin-top:1.5rem}.contact dt{color:var(--muted)}.contact dd{font-weight:700;overflow-wrap:anywhere}
+form{background:var(--ice);padding:1.5rem;border:1px solid var(--line);display:grid;gap:.9rem}label{display:grid;gap:.3rem;font-weight:700;font-size:.95rem}input,textarea{width:100%;font:inherit;color:var(--navy);background:var(--white);border:1.5px solid var(--line);padding:.7rem .8rem;border-radius:0}textarea{resize:vertical;min-height:100px}form button{font:700 1rem var(--body);background:var(--navy);color:var(--white);border:2px solid var(--navy);padding:.85rem;cursor:pointer}form button:hover{background:var(--blue)}.form-note{font-size:.9rem;color:var(--muted)}
+footer{background:var(--navy);color:var(--white);padding:2rem 0;font-size:.9rem}
+@media(max-width:800px){.hero,.area,.contact{grid-template-columns:1fr}.hero{padding-top:3rem}.dial-panel{min-height:350px}.services,.steps{grid-template-columns:1fr}.service+.service{border-left:0;padding-left:0}.top nav a{display:none}}
+@media(max-width:400px){.brand{font-size:1.35rem}.hero h1{font-size:3rem}.dial-panel{min-height:320px}.thermostat{width:min(260px,74vw)}.actions .btn{width:100%}.contact dl{grid-template-columns:1fr;gap:.1rem}.contact dd{margin-bottom:.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[data-en]{display:none}html[lang=en] [data-es]{display:none}html[lang=en] [data-en]{display:revert}
+</style>
+</head>
+<body>
+<div style="background:#161616;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:8px 14px;text-align:center"><span data-es>Diseño de muestra preparado por Aprez Labs para Houston's HVAC Services. No es el sitio oficial.</span><span data-en>Sample design prepared by Aprez Labs for Houston's HVAC Services. Not the official website.</span></div>
+
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#">Houston's HVAC Services</a>
+  <nav><a href="#servicios"><span data-es>Servicios</span><span data-en>Services</span></a><a href="#zona"><span data-es>Zona</span><span data-en>Area</span></a><a href="#contacto"><span data-es>Contacto</span><span data-en>Contact</span></a><button class="lang" type="button" aria-label="Cambiar idioma / Switch language"></button></nav>
+</header>
+<main>
+<div class="hero">
+  <div>
+    <h1><span data-es>Su A/C nuevo, 0% por 60 meses</span><span data-en>Your new A/C, 0% for 60 months</span></h1>
+    <p class="lead"><span data-es>Reparamos, reemplazamos y mantenemos aires acondicionados en Houston, instalamos sistemas Rheem y hablamos español.</span><span data-en>We repair, replace and maintain A/C systems in Houston, install Rheem systems, and we speak Spanish.</span></p>
+    <p class="same-day"><span data-es>¿Necesita servicio hoy? Llámenos.</span><span data-en>Need service today? Call us.</span></p>
+    <div class="actions"><a class="btn primary" href="tel:+18326836730"><span data-es>Llamar ahora</span><span data-en>Call now</span> · +1 832-683-6730</a><a class="btn secondary" href="#contacto"><span data-es>Solicitar servicio</span><span data-en>Request service</span></a></div>
+    
+  </div>
+  <div class="dial-panel" aria-hidden="true"><div class="thermostat"><div class="dial-face"><strong>72°</strong><small><span data-es>FRESCO</span><span data-en>COOL</span></small></div></div><div class="dial-caption"><span>Houston, TX</span><span><span data-es>Listos para ayudar</span><span data-en>Ready to help</span></span></div></div>
+</div>
+<section id="servicios">
+  <h2><span data-es>Trabajo que resuelve</span><span data-en>Work that gets it done</span></h2>
+  <p class="intro"><span data-es>Cuéntenos qué necesita. Le explicamos el siguiente paso antes de comenzar.</span><span data-en>Tell us what you need. We explain the next step before work begins.</span></p>
+  <div class="services">
+    <div class="service"><h3><span data-es>Reparación y mantenimiento</span><span data-en>Repair and maintenance</span></h3><p><span data-es>Diagnóstico y mantenimiento de su A/C, con estimado gratis.</span><span data-en>A/C diagnostics and maintenance, with a free estimate.</span></p></div>
+    <div class="service"><h3><span data-es>Sistemas Rheem</span><span data-en>Rheem systems</span></h3><p><span data-es>Instalación de equipos Rheem de 2 etapas y de 3 toneladas.</span><span data-en>Installation of 2-stage and 3-ton Rheem systems.</span></p></div>
+    <div class="service"><h3><span data-es>Financiamiento</span><span data-en>Financing</span></h3><p><span data-es>0% a 60 meses y $0 de enganche*, con garantía de 10 años.</span><span data-en>0% for 60 months and $0 down*, with a 10-year warranty.</span></p></div>
+  </div>
+</section>
+</div>
+<section class="emergency" id="urgencias"><div class="wrap">
+  <h2><span data-es>Cuando urge, un plan claro ayuda.</span><span data-en>When it is urgent, a clear plan helps.</span></h2>
+  <p class="intro"><span data-es>Así funciona una solicitud de servicio.</span><span data-en>Here is how a service request works.</span></p>
+  <div class="steps">
+    <div class="step"><h3><span data-es>Llame</span><span data-en>Call</span></h3><p><span data-es>Describa el problema y confirme la disponibilidad para hoy.</span><span data-en>Describe the issue and confirm today's availability.</span></p></div>
+    <div class="step"><h3><span data-es>Diagnóstico y precio</span><span data-en>Diagnosis and price</span></h3><p><span data-es>Revisamos el trabajo y le damos el precio por adelantado.</span><span data-en>We assess the work and give you the price upfront.</span></p></div>
+    <div class="step"><h3><span data-es>Solución</span><span data-en>Fix</span></h3><p><span data-es>Con su aprobación, hacemos la reparación o acordamos el siguiente paso.</span><span data-en>With your approval, we make the repair or agree on the next step.</span></p></div>
+  </div>
+  <a class="btn" href="tel:+18326836730"><span data-es>Llamar por servicio</span><span data-en>Call for service</span></a>
+</div></section>
+<div class="wrap">
+<section id="zona" class="area">
+  <div><h2><span data-es>Su zona, nuestro punto de partida.</span><span data-en>Your area is our starting point.</span></h2><p class="intro"><span data-es>Atendemos consultas en Houston, TX y sus alrededores. Llame para confirmar cobertura en su dirección.</span><span data-en>We take service inquiries in Houston, TX and nearby areas. Call to confirm coverage at your address.</span></p></div>
+  <div class="area-card"><strong>Spring Branch</strong><span><span data-es>Área de servicio · Houston, TX</span><span data-en>Service area · Houston, TX</span></span></div>
+</section>
+<section id="contacto" class="contact">
+  <div><h2><span data-es>Hablemos del trabajo.</span><span data-en>Tell us about the job.</span></h2><p class="intro"><span data-es>Para servicio el mismo día, llame y confirme disponibilidad.</span><span data-en>For same-day service, call and confirm availability.</span></p><dl>
+    <dt><span data-es>Teléfono</span><span data-en>Phone</span></dt><dd><a href="tel:+18326836730">+1 832-683-6730</a></dd>
+    <dt><span data-es>Dirección</span><span data-en>Address</span></dt><dd>10801 Hammerly Blvd, Suite 242, Houston, TX</dd>
+    
+  </dl></div>
+  <form onsubmit="event.preventDefault();this.querySelector('.form-note').hidden=false">
+    <label><span data-es>Nombre</span><span data-en>Name</span><input name="name" autocomplete="name" required></label>
+    <label><span data-es>Teléfono</span><span data-en>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    <label><span data-es>¿Qué necesita?</span><span data-en>What do you need?</span><textarea name="message" required></textarea></label>
+    <button type="submit"><span data-es>Preparar solicitud</span><span data-en>Prepare request</span></button>
+    <p class="form-note" role="status" hidden><span data-es>Este formulario es una muestra. Llame para enviar su solicitud.</span><span data-en>This form is a sample. Call to send your request.</span> <a href="tel:+18326836730">+1 832-683-6730</a></p>
+  </form>
+</section>
+</main>
+</div>
+<footer><div class="wrap">© 2026 Houston's HVAC Services · Houston, TX</div></footer>
+<script>
+const b=document.querySelector('.lang');const set=()=>b.textContent=document.documentElement.lang==='en'?'ES':'EN';set();
+b.addEventListener('click',()=>{document.documentElement.lang=document.documentElement.lang==='en'?'es':'en';set()});
+</script>
+</body>
+</html>
