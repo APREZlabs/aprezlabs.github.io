@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprez Labs — Sitios web para negocios locales en 48 horas</title>
+<meta name="description" content="Rediseñamos el sitio web de su negocio en 48 horas por $450, pago único. Español e inglés.">
+<link rel="icon" href="img/aprez_icono_rojo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: the brand mark is two offset slabs = before / after. The page's one bold move is a
+   draggable before/after of a real-looking local business site. Everything else: white, black, one red. */
+:root{--red:#E5232D;--ink:#161616;--grey:#5F6368;--line:#E2E2E2;--soft:#F5F5F4;--white:#fff;--f:"Sora",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--ink);background:var(--white);line-height:1.6;font-size:1.03rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{width:min(1140px,92vw);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 0}
+header img{height:34px;width:auto;display:block}
+header nav{display:flex;gap:1.4rem;align-items:center;font-weight:600;font-size:.93rem}
+header nav a{text-decoration:none}
+.lang{background:none;border:1.5px solid var(--ink);border-radius:999px;padding:.3rem .7rem;font:600 .82rem var(--f);cursor:pointer;color:var(--ink)}
+
+.hero{padding:3rem 0 2rem}
+.hero h1{font-weight:800;font-size:clamp(2.3rem,5.6vw,4.4rem);line-height:1.03;letter-spacing:-.035em;max-width:16ch}
+.hero .lead{margin-top:1.2rem;font-size:1.15rem;color:var(--grey);max-width:50ch}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:.9rem 1.4rem;border-radius:10px;border:2px solid var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:#C51D26;border-color:#C51D26}
+
+/* before / after */
+.ba{position:relative;margin:3rem 0 1rem;border:2px solid var(--ink);border-radius:14px;overflow:hidden;aspect-ratio:16/8.5;background:#fff;user-select:none}
+.pane{position:absolute;inset:0}
+.after{clip-path:inset(0 0 0 var(--x,50%))}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:var(--red);pointer-events:none}
+.handle::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #fff}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.tag{position:absolute;top:1rem;font-size:.78rem;font-weight:600;padding:.25rem .6rem;border-radius:6px;background:var(--ink);color:#fff}
+.before .tag{left:1rem}.after .tag{right:1rem;background:var(--red)}
+/* the "old" site */
+.old{font-family:"Times New Roman",serif;background:#C9D7E8;height:100%;padding:3% 52% 3% 3%;color:#000;display:flex;flex-direction:column;justify-content:center}
+.old .bar{background:#1F3F8F;color:#FF0;font-size:clamp(.9rem,2.2vw,1.6rem);padding:.4rem .8rem;text-align:center;font-weight:bold}
+.old marquee,.old .mq{display:block;background:#fff;color:red;font-size:clamp(.6rem,1.2vw,.85rem);padding:.2rem;margin:.5rem 0;white-space:nowrap;overflow:hidden}
+.old table{width:100%;border:3px ridge #888;background:#fff;font-size:clamp(.6rem,1.25vw,.95rem)}
+.old td{padding:.6rem;vertical-align:top;border:1px solid #999}
+.old a{color:#00E;text-decoration:underline}
+.old .counter{font-family:monospace;background:#000;color:#0F0;display:inline-block;padding:0 .3rem;margin-top:.5rem}
+/* the "new" site */
+.new{height:100%;background:#E9F1EC;color:#17284A;padding:4% 4% 4% 54%;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;font-family:var(--f)}
+.new h3{font-size:clamp(1.1rem,3.2vw,2.5rem);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.new p{font-size:clamp(.6rem,1.2vw,.95rem);color:#4E5A66;margin-top:.6rem}
+.new .b{display:inline-block;margin-top:1rem;background:#B8322A;color:#fff;font-size:clamp(.6rem,1.1vw,.9rem);font-weight:600;padding:.5rem .9rem;border-radius:6px}
+.new .card{background:#fff;border:1.5px solid #9DB5A6;box-shadow:6px 6px 0 #9DB5A6;padding:6%;font-size:clamp(.55rem,1.05vw,.85rem)}
+.new .card div{display:flex;justify-content:space-between;border-bottom:1px solid #9DB5A6;padding:.4rem 0}
+.caption{font-size:.88rem;color:var(--grey)}
+
+section{padding:4.5rem 0}
+h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.7rem);letter-spacing:-.03em;line-height:1.1;max-width:20ch}
+.gets{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2.5rem}
+.gets h3{font-size:1.1rem;margin-bottom:.35rem}
+.gets p{color:var(--grey);font-size:.97rem}
+.gets div{border-top:3px solid var(--ink);padding-top:1rem}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2.5rem;counter-reset:s}
+.steps div{counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:8px;background:var(--red);color:#fff;font-weight:800;margin-bottom:.9rem;transform:skewX(-14deg)}
+.steps h3{font-size:1.1rem;margin-bottom:.3rem}
+.steps p{color:var(--grey)}
+
+.prices{background:var(--soft)}
+table.p{width:100%;border-collapse:collapse;margin-top:2.2rem;background:#fff;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+table.p th,table.p td{text-align:left;padding:1rem 1.2rem;border-bottom:1px solid var(--line);vertical-align:top}
+table.p th{font-size:.85rem;color:var(--grey);font-weight:600;background:#fff}
+table.p td:nth-child(2){font-weight:800;white-space:nowrap}
+table.p tr.main td{background:#FFF4F4}
+table.p small{display:block;color:var(--grey);font-size:.88rem;font-weight:400}
+
+details{border-bottom:1px solid var(--line);padding:1.1rem 0;max-width:760px}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::after{content:"+";color:var(--red);font-weight:800}
+details[open] summary::after{content:"–"}
+details p{color:var(--grey);margin-top:.6rem;max-width:62ch}
+
+.contact{background:var(--ink);color:#fff;border-radius:18px;padding:3.5rem;margin-bottom:3rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+.contact p{color:#C8C8C8;margin-top:.8rem;max-width:44ch}
+.contact .btn{border-color:#fff}
+footer{padding:0 0 2.5rem;color:var(--grey);font-size:.88rem}
+@media (max-width:860px){
+  .gets,.steps,.contact{grid-template-columns:1fr}
+  .ba{aspect-ratio:1/1}
+  .new .card{display:none}
+  header nav a{display:none}
+  .contact{padding:2rem}
+  table.p th:nth-child(3),table.p td:nth-child(3){display:none}
+}
+[data-en]{display:none}
+html[lang=en] [data-es]{display:none}
+html[lang=en] [data-en]{display:revert}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a href="#"><img src="img/aprez_labs_color.png" alt="Aprez Labs" width="158" height="34"></a>
+  <nav>
+    <a href="#precios"><span data-es>Precios</span><span data-en>Pricing</span></a>
+    <a href="#preguntas"><span data-es>Preguntas</span><span data-en>FAQ</span></a>
+    <a href="#contacto"><span data-es>Contacto</span><span data-en>Contact</span></a>
+    <button class="lang" type="button" aria-label="Cambiar idioma / Switch language">EN</button>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1><span data-es>Un sitio web nuevo para su negocio, en línea en 48 horas.</span><span data-en>A new website for your business, live in 48 hours.</span></h1>
+  <p class="lead"><span data-es>Diseñamos sitios rápidos, que se ven bien en el celular y traen llamadas y citas. $450, pago único. En español, en inglés o en ambos.</span><span data-en>Fast sites that look great on phones and bring in calls and bookings. $450, one-time payment. In English, Spanish or both.</span></p>
+  <div class="cta">
+    <a class="btn red" href="#contacto"><span data-es>Pedir mi diseño gratis</span><span data-en>Get my free design</span></a>
+    <a class="btn" href="#precios"><span data-es>Ver precios</span><span data-en>See pricing</span></a>
+  </div>
+
+  <div class="ba" style="--x:50%">
+    <div class="pane before">
+      <div class="old">
+        <div class="bar">★ BIENVENIDOS A NUESTRO SITIO WEB ★</div>
+        <div class="mq">*** Llámenos hoy *** Mejor precio *** Página en construcción ***</div>
+        <table><tr>
+          <td style="width:30%"><a href="#">Inicio</a><br><a href="#">Servicios</a><br><a href="#">Contacto</a><br><a href="#">Fotos</a></td>
+          <td><b>Servicios de impuestos</b><br>Hacemos taxes personales y de negocio. Llame para más información. Horario de lunes a sábado.<br><br><i>Última actualización: 2014</i><br><span class="counter">000347</span></td>
+        </tr></table>
+      </div>
+      <span class="tag"><span data-es>Antes</span><span data-en>Before</span></span>
+    </div>
+    <div class="pane after">
+      <div class="new">
+        <div>
+          <h3><span data-es>Sus impuestos, hechos bien y a tiempo.</span><span data-en>Your taxes, done right and on time.</span></h3>
+          <p><span data-es>Atención en español e inglés, en persona o a distancia.</span><span data-en>Help in English and Spanish, in person or remotely.</span></p>
+          <span class="b"><span data-es>Reservar cita</span><span data-en>Book an appointment</span></span>
+        </div>
+        <div class="card"><div><span>W-2, 1099</span><span>✓</span></div><div><span>EITC, CTC</span><span>✓</span></div><div><span>IRS e-file</span><span>✓</span></div></div>
+      </div>
+      <span class="tag"><span data-es>Después</span><span data-en>After</span></span>
+    </div>
+    <div class="handle"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después / Compare before and after">
+  </div>
+  <p class="caption"><span data-es>Arrastre para comparar. Diseño de muestra para una oficina de impuestos.</span><span data-en>Drag to compare. Sample design for a tax office.</span></p>
+</div>
+
+<section>
+  <h2><span data-es>Lo que recibe por $450</span><span data-en>What you get for $450</span></h2>
+  <div class="gets">
+    <div><h3><span data-es>Diseño a la medida</span><span data-en>A design made for you</span></h3><p><span data-es>Con sus colores, fotos y servicios. Nada de plantillas genéricas.</span><span data-en>Your colors, photos and services. No generic templates.</span></p></div>
+    <div><h3><span data-es>Hecho para el celular</span><span data-en>Built for phones</span></h3><p><span data-es>La mayoría de sus clientes le buscan desde el teléfono. Botón para llamar y WhatsApp siempre a mano.</span><span data-en>Most customers find you on their phone. Call and WhatsApp buttons always in reach.</span></p></div>
+    <div><h3><span data-es>Listo para Google</span><span data-en>Ready for Google</span></h3><p><span data-es>Velocidad, HTTPS y datos de su negocio bien configurados para aparecer en búsquedas locales.</span><span data-en>Speed, HTTPS and business details set up so you show up in local searches.</span></p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span data-es>Cómo trabajamos</span><span data-en>How it works</span></h2>
+  <div class="steps">
+    <div><h3><span data-es>Le mostramos un diseño</span><span data-en>We show you a design</span></h3><p><span data-es>Antes de pagar nada, ve cómo quedaría su sitio nuevo.</span><span data-en>Before you pay anything, you see what your new site would look like.</span></p></div>
+    <div><h3><span data-es>Usted aprueba y envía sus datos</span><span data-en>You approve and send your details</span></h3><p><span data-es>Logo, fotos y servicios. 50% para empezar.</span><span data-en>Logo, photos and services. 50% to start.</span></p></div>
+    <div><h3><span data-es>Lo publicamos en 48 horas</span><span data-en>We launch it in 48 hours</span></h3><p><span data-es>Revisa, pide cambios y paga el resto cuando esté en línea.</span><span data-en>Review, ask for changes and pay the rest once it's live.</span></p></div>
+  </div>
+</section>
+</main>
+</div>
+
+<section class="prices" id="precios">
+  <div class="wrap">
+    <h2><span data-es>Precios claros, pago único</span><span data-en>Clear, one-time pricing</span></h2>
+    <table class="p">
+      <thead><tr><th><span data-es>Servicio</span><span data-en>Service</span></th><th><span data-es>Precio</span><span data-en>Price</span></th><th><span data-es>Entrega</span><span data-en>Delivery</span></th></tr></thead>
+      <tbody>
+        <tr class="main"><td><span data-es>Sitio web nuevo</span><span data-en>New website</span><small><span data-es>Hasta 5 secciones, formulario, bilingüe opcional</span><span data-en>Up to 5 sections, contact form, optional bilingual</span></small></td><td>$450</td><td>48 h</td></tr>
+        <tr><td><span data-es>Landing page</span><span data-en>Landing page</span><small><span data-es>Una página enfocada en conseguir citas o ventas</span><span data-en>One page focused on bookings or sales</span></small></td><td>$300+</td><td>48 h</td></tr>
+        <tr><td><span data-es>Email marketing</span><span data-en>Email marketing</span><small><span data-es>Secuencia de 3 a 5 correos configurada</span><span data-en>A 3–5 email sequence, set up for you</span></small></td><td>$250+</td><td><span data-es>3 días</span><span data-en>3 days</span></td></tr>
+        <tr><td><span data-es>Identidad de marca</span><span data-en>Brand identity</span><small><span data-es>Logo, colores y tipografía</span><span data-en>Logo, colors and type</span></small></td><td>$300+</td><td><span data-es>3 días</span><span data-en>3 days</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="wrap">
+<section id="preguntas">
+  <h2><span data-es>Preguntas frecuentes</span><span data-en>Questions</span></h2>
+  <div style="margin-top:1.8rem">
+    <details><summary><span data-es>¿Tengo que pagar hosting cada mes?</span><span data-en>Do I pay monthly hosting?</span></summary><p><span data-es>No. Publicamos su sitio en hosting gratuito de alta velocidad. Solo paga su dominio (unos $12 al año) si quiere uno propio.</span><span data-en>No. We host your site on fast free hosting. You only pay for your domain (about $12 a year) if you want your own.</span></p></details>
+    <details><summary><span data-es>¿Y si ya tengo un sitio?</span><span data-en>What if I already have a site?</span></summary><p><span data-es>Lo rediseñamos y mantenemos su dominio, sus textos y sus fotos si le sirven.</span><span data-en>We redesign it and keep your domain, text and photos if they still work for you.</span></p></details>
+    <details><summary><span data-es>¿Puedo pedir cambios?</span><span data-en>Can I ask for changes?</span></summary><p><span data-es>Sí. Incluye una ronda de cambios antes de publicar.</span><span data-en>Yes. One round of changes is included before launch.</span></p></details>
+    <details><summary><span data-es>¿Cómo pago?</span><span data-en>How do I pay?</span></summary><p><span data-es>Con tarjeta o PayPal: 50% al empezar y 50% cuando su sitio está en línea.</span><span data-en>By card or PayPal: 50% to start and 50% once your site is live.</span></p></details>
+  </div>
+</section>
+
+<div class="contact" id="contacto">
+  <div>
+    <h2><span data-es>Vea su sitio nuevo antes de decidir.</span><span data-en>See your new site before you decide.</span></h2>
+    <p><span data-es>Escríbanos con el nombre de su negocio y le enviamos un diseño de muestra sin costo.</span><span data-en>Send us your business name and we'll send you a free sample design.</span></p>
+  </div>
+  <div><a class="btn red" href="mailto:aprezlabs@gmail.com?subject=Quiero%20mi%20dise%C3%B1o">aprezlabs@gmail.com</a></div>
+</div>
+</div>
+
+<footer><div class="wrap">© 2026 Aprez Labs</div></footer>
+
+<script>
+const ba=document.querySelector('.ba'),r=ba.querySelector('input');
+r.addEventListener('input',()=>ba.style.setProperty('--x',r.value+'%'));
+const b=document.querySelector('.lang');
+b.addEventListener('click',()=>{const en=document.documentElement.lang!=='en';document.documentElement.lang=en?'en':'es';b.textContent=en?'ES':'EN'});
+</script>
+</body>
+</html>
