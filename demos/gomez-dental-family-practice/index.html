@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gomez Dental Family Practice — Houston, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Dental: the vernacular is the appointment reminder card. Calm sky + deep teal, one warm accent
+   (the "next opening" chip). Rounded, soft, but the card's ruled lines keep it precise. */
+:root{--sky:#EAF3F7;--teal:#0E4A5C;--teal2:#1F6F84;--mint:#BFE3DA;--warm:#F08A5D;--white:#fff;--muted:#4F6670;
+--d:"Outfit",system-ui,sans-serif;--b:"Nunito Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--b);color:var(--teal);background:var(--white);line-height:1.6;font-size:1.05rem}
+a{color:inherit}:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0}
+.brand{font-family:var(--d);font-weight:700;font-size:1.3rem;text-decoration:none}
+header nav{display:flex;gap:1.2rem;align-items:center;font-weight:600;font-size:.95rem}
+header nav a{text-decoration:none}
+.lang{border:1.5px solid var(--teal);background:none;color:var(--teal);font:600 .85rem var(--b);padding:.3rem .7rem;border-radius:999px;cursor:pointer}
+.hero{background:var(--sky);border-radius:28px;padding:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+h1{font-family:var(--d);font-weight:700;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.02em;max-width:14ch}
+.lead{margin-top:1.1rem;color:var(--muted);font-size:1.12rem;max-width:44ch}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:.9rem 1.4rem;border-radius:999px;border:2px solid var(--teal)}
+.btn.main{background:var(--teal);color:#fff}.btn.main:hover{background:var(--teal2);border-color:var(--teal2)}
+.card{background:#fff;border-radius:20px;padding:1.6rem;box-shadow:0 18px 40px -18px rgba(14,74,92,.35)}
+.card h2{font-family:var(--d);font-size:1.1rem;font-weight:600;max-width:none}
+.card .chip{display:inline-block;margin:.9rem 0 1rem;background:var(--warm);color:#fff;font-weight:600;font-size:.9rem;padding:.35rem .8rem;border-radius:999px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:0}
+.card dt,.card dd{padding:.6rem 0;border-top:1px solid var(--sky)}
+.card dt{color:var(--muted);padding-right:1rem}.card dd{font-weight:600;text-align:right}
+.rating{margin-top:1.4rem;font-weight:600}
+section{padding:4.5rem 0}
+h2{font-family:var(--d);font-weight:700;font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.1;letter-spacing:-.02em;max-width:22ch}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.2rem}
+.svc{border:1.5px solid var(--mint);border-radius:20px;padding:1.5rem}
+.svc h3{font-family:var(--d);font-size:1.2rem;margin-bottom:.35rem}.svc p{color:var(--muted)}
+.svc:first-child{background:var(--teal);color:#fff;border-color:var(--teal)}.svc:first-child p{color:#CFE5EA}
+.band{background:var(--teal);color:#fff;border-radius:28px;padding:clamp(2rem,5vw,3.5rem);display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.band p{color:#CFE5EA;margin-top:.8rem}
+.band ul{list-style:none;display:grid;gap:.7rem}
+.band li{background:rgba(255,255,255,.08);border-radius:14px;padding:.8rem 1rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.5rem;margin-top:1.4rem}
+.contact dt{color:var(--muted)}.contact dd{font-weight:600}
+form{background:var(--sky);border-radius:20px;padding:1.5rem;display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.92rem}
+input,select{font:inherit;padding:.75rem .9rem;border:1.5px solid var(--mint);border-radius:12px;background:#fff;color:var(--teal)}
+form button{font:600 1rem var(--b);background:var(--teal);color:#fff;border:0;border-radius:999px;padding:.9rem;cursor:pointer}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+@media (max-width:860px){.hero,.band,.contact{grid-template-columns:1fr}.svcs{grid-template-columns:1fr}header nav a{display:none}}
+[data-en]{display:none}html[lang=en] [data-es]{display:none}html[lang=en] [data-en]{display:revert}
+</style>
+</head>
+<body>
+<div style="background:#161616;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:8px 14px;text-align:center"><span data-es>Diseño de muestra preparado por Aprez Labs para Gomez Dental Family Practice. No es el sitio oficial.</span><span data-en>Sample design prepared by Aprez Labs for Gomez Dental Family Practice. Not the official website.</span></div>
+
+<div class="wrap">
+<header>
+  <a class="brand" href="#">Gomez Dental Family Practice</a>
+  <nav><a href="#servicios"><span data-es>Tratamientos</span><span data-en>Treatments</span></a><a href="#contacto"><span data-es>Contacto</span><span data-en>Contact</span></a>
+  <button class="lang" type="button" aria-label="Cambiar idioma / Switch language"></button></nav>
+</header>
+<main>
+<div class="hero">
+  <div>
+    <h1><span data-es>Su dentista familiar en el este de Houston</span><span data-en>Your family dentist in East Houston</span></h1>
+    <p class="lead"><span data-es>El Dr. Hector Gomez y su oficina bilingüe atienden a pacientes de todas las edades: odontología general, endodoncia, cirugía oral y odontopediatría.</span><span data-en>Dr. Hector Gomez and his bilingual office care for patients of all ages: general dentistry, endodontics, oral surgery and pediatric dentistry.</span></p>
+    <div class="actions">
+      <a class="btn main" href="#contacto"><span data-es>Pedir cita</span><span data-en>Book a visit</span></a>
+      <a class="btn" href="tel:+17134539926"><span data-es>Llamar</span><span data-en>Call</span> 713-453-9926</a>
+    </div>
+    
+  </div>
+  <div class="card" aria-hidden="true">
+    <h2><span data-es>Su próxima cita</span><span data-en>Your next visit</span></h2>
+    <span class="chip"><span data-es>Pida su cita en línea</span><span data-en>Book online</span></span>
+    <dl>
+      <dt><span data-es>Dónde</span><span data-en>Where</span></dt><dd>Normandy / Cloverleaf</dd>
+      <dt><span data-es>Idiomas</span><span data-en>Languages</span></dt><dd>Español · English</dd>
+      <dt><span data-es>Horario</span><span data-en>Hours</span></dt><dd>Mié–Vie 9:00–6:00 · Martes solo con cita</dd>
+    </dl>
+  </div>
+</div>
+
+<section id="servicios">
+  <h2><span data-es>Tratamientos</span><span data-en>Treatments</span></h2>
+  <div class="svcs">
+    <div class="svc"><h3><span data-es>Odontología general y familiar</span><span data-en>General and family dentistry</span></h3><p><span data-es>Cuidado dental para toda la familia.</span><span data-en>Dental care for the whole family.</span></p></div>
+    <div class="svc"><h3><span data-es>Endodoncia y cirugía oral</span><span data-en>Endodontics and oral surgery</span></h3><p><span data-es>Tratamientos de conducto y cirugía oral en el consultorio.</span><span data-en>Root canals and oral surgery in our office.</span></p></div>
+    <div class="svc"><h3><span data-es>Odontopediatría</span><span data-en>Pediatric dentistry</span></h3><p><span data-es>Atención dental para los más pequeños.</span><span data-en>Dental care for the little ones.</span></p></div>
+  </div>
+</section>
+
+<div class="band">
+  <div><h2><span data-es>Su primera visita, sin sorpresas</span><span data-en>Your first visit, no surprises</span></h2>
+  <p><span data-es>Le explicamos el plan y el costo antes de empezar cualquier tratamiento.</span><span data-en>We walk you through the plan and the cost before any treatment starts.</span></p></div>
+  <ul>
+    <li><span data-es>Examen y radiografías</span><span data-en>Exam and X-rays</span></li>
+    <li><span data-es>Plan de tratamiento por escrito</span><span data-en>Written treatment plan</span></li>
+    <li><span data-es>Opciones de pago y seguros</span><span data-en>Payment options and insurance</span></li>
+  </ul>
+</div>
+
+<section id="contacto" class="contact">
+  <div><h2><span data-es>Visítenos</span><span data-en>Visit us</span></h2>
+    <dl><dt><span data-es>Dirección</span><span data-en>Address</span></dt><dd>902 Normandy St, Suite 300, Houston, TX 77015</dd>
+    <dt><span data-es>Teléfono</span><span data-en>Phone</span></dt><dd><a href="tel:+17134539926">713-453-9926</a></dd>
+    <dt><span data-es>Horario</span><span data-en>Hours</span></dt><dd>Mié–Vie 9:00–6:00 · Martes solo con cita</dd></dl></div>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent=document.documentElement.lang==='en'?'Request sent':'Solicitud enviada'">
+    <label><span data-es>Nombre</span><span data-en>Name</span><input autocomplete="name" required></label>
+    <label><span data-es>Teléfono</span><span data-en>Phone</span><input type="tel" autocomplete="tel" required></label>
+    <label><span data-es>Motivo</span><span data-en>Reason</span><select><option>Odontología general y familiar / General and family dentistry</option><option>Endodoncia y cirugía oral / Endodontics and oral surgery</option><option>Odontopediatría / Pediatric dentistry</option></select></label>
+    <button type="submit"><span data-es>Pedir cita</span><span data-en>Book a visit</span></button>
+  </form>
+</section>
+</main>
+</div>
+<footer><div class="wrap">© 2026 Gomez Dental Family Practice</div></footer>
+<script>
+const b=document.querySelector('.lang');const set=()=>b.textContent=document.documentElement.lang==='en'?'ES':'EN';set();
+b.addEventListener('click',()=>{document.documentElement.lang=document.documentElement.lang==='en'?'es':'en';set()});
+</script>
+</body>
+</html>
