@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>A and B Tax Miami — Preparación de impuestos en Miami, FL</title>
+<meta name="description" content="Preparación de impuestos personales y de negocios en Miami, FL. Atención en español e inglés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Design plan
+   Subject: neighborhood tax office. Vernacular = paper forms, filled boxes, the "done" stamp.
+   Color: ledger #E9F1EC (form paper), ink #17284A (filled-in pen), rule #9DB5A6 (form lines),
+          stamp #B8322A (one accent, only on the stamp + primary action), graphite #4E5A66 (help text).
+   Type: Bricolage Grotesque for display (warm, a little hand-made), Public Sans for body
+         (the US government typeface: reads "official paperwork" without being cold).
+   Memorable thing: the hero IS a filled-in form, and a stamp lands once on load. Everything else is quiet. */
+:root{
+  --paper:#E9F1EC; --ink:#17284A; --rule:#9DB5A6; --stamp:#B8322A; --graphite:#4E5A66; --white:#FBFDFB;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Public Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+.brand{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.01em;text-decoration:none}
+.top nav{display:flex;gap:1.25rem;align-items:center;font-weight:600;font-size:.95rem}
+.top nav a{text-decoration:none}
+.lang{border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 .85rem var(--body);padding:.35rem .7rem;border-radius:999px;cursor:pointer}
+
+/* hero: the form */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding:3rem 0 4.5rem}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:1.02;letter-spacing:-.025em;max-width:13ch}
+.hero p.lead{margin-top:1.25rem;max-width:44ch;color:var(--graphite);font-size:1.15rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-block;font-weight:600;text-decoration:none;padding:.9rem 1.4rem;border-radius:6px;border:2px solid var(--ink)}
+.btn.primary{background:var(--stamp);border-color:var(--stamp);color:var(--white)}
+.btn.primary:hover{background:#9C2821;border-color:#9C2821}
+.btn.ghost:hover{background:var(--ink);color:var(--white)}
+
+.form{position:relative;background:var(--white);border:1.5px solid var(--rule);padding:1.75rem 1.75rem 1.25rem;box-shadow:8px 8px 0 var(--rule)}
+.form .head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:.6rem;margin-bottom:.9rem}
+.form .head strong{font-family:var(--display);font-size:1.15rem}
+.form .head span{font-size:.8rem;color:var(--graphite)}
+.line{display:grid;grid-template-columns:2rem 1fr auto;gap:.75rem;align-items:end;padding:.55rem 0;border-bottom:1px solid var(--rule)}
+.line .n{font-size:.75rem;color:var(--graphite);font-variant-numeric:tabular-nums}
+.line .q{font-size:.9rem;color:var(--graphite)}
+.line .a{font-family:"Segoe Print","Bradley Hand",cursive;font-size:1.05rem;color:var(--ink);white-space:nowrap}
+.stamp{position:absolute;right:1.25rem;bottom:1rem;transform:rotate(-12deg);border:3px solid var(--stamp);color:var(--stamp);font-family:var(--display);font-weight:800;font-size:1.5rem;padding:.2rem .8rem;border-radius:6px;opacity:.9;mix-blend-mode:multiply}
+@media (prefers-reduced-motion:no-preference){
+  .stamp{animation:thud .45s cubic-bezier(.2,1.6,.4,1) .9s both}
+  @keyframes thud{from{transform:rotate(-12deg) scale(2.2);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:.9}}
+}
+
+/* services */
+section{padding:4rem 0}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em;line-height:1.1;max-width:22ch}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:2.25rem;border-top:2px solid var(--ink)}
+.svc{padding:1.5rem 1.5rem 1.75rem 0;border-bottom:1px solid var(--rule)}
+.svc + .svc{padding-left:1.5rem;border-left:1px solid var(--rule)}
+.svc h3{font-family:var(--display);font-size:1.25rem;margin-bottom:.4rem}
+.svc p{color:var(--graphite);font-size:.98rem}
+
+/* what to bring: a real checklist */
+.bring{background:var(--ink);color:var(--paper)}
+.bring .cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.bring p{color:#C9D6CE;margin-top:1rem;max-width:40ch}
+.bring ul{list-style:none;columns:2;column-gap:2rem}
+.bring li{break-inside:avoid;padding:.55rem 0 .55rem 2rem;position:relative;border-bottom:1px solid #2E4168}
+.bring li::before{content:"";position:absolute;left:0;top:.8rem;width:1.05rem;height:1.05rem;border:1.5px solid var(--paper);border-radius:3px}
+
+/* steps: genuinely a sequence */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.25rem;counter-reset:s}
+.step{counter-increment:s}
+.step::before{content:counter(s);display:block;font-family:var(--display);font-weight:800;font-size:2.6rem;color:var(--stamp);line-height:1}
+.step h3{font-family:var(--display);font-size:1.2rem;margin:.5rem 0 .3rem}
+.step p{color:var(--graphite)}
+
+/* reviews */
+blockquote{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.3;max-width:34ch}
+cite{display:block;margin-top:1rem;font:600 .95rem var(--body);font-style:normal;color:var(--graphite)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;border-top:2px solid var(--ink);padding-top:3rem}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.5rem;margin-top:1.5rem}
+.contact dt{color:var(--graphite)}
+.contact dd{font-weight:600}
+form.book{background:var(--white);border:1.5px solid var(--rule);padding:1.5rem;display:grid;gap:.9rem}
+form.book label{display:grid;gap:.3rem;font-weight:600;font-size:.92rem}
+form.book input,form.book select{font:inherit;padding:.7rem .8rem;border:1.5px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+form.book button{font:600 1rem var(--body);background:var(--stamp);color:var(--white);border:0;border-radius:6px;padding:.9rem;cursor:pointer}
+footer{padding:2.5rem 0;color:var(--graphite);font-size:.9rem}
+
+@media (max-width:860px){
+  .hero,.bring .cols,.contact{grid-template-columns:1fr}
+  .services,.steps{grid-template-columns:1fr}
+  .svc + .svc{padding-left:0;border-left:0}
+  .top nav a{display:none}
+  .bring ul{columns:1}
+}
+[data-en]{display:none}
+html[lang=en] [data-es]{display:none}
+html[lang=en] [data-en]{display:revert}
+</style>
+</head>
+<body>
+<div style="background:#161616;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:8px 14px;text-align:center"><span data-es>Diseño de muestra preparado por Aprez Labs para A and B Tax Miami. No es el sitio oficial.</span><span data-en>Sample design prepared by Aprez Labs for A and B Tax Miami. Not the official website.</span></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">A and B Tax Miami</a>
+    <nav>
+      <a href="#servicios"><span data-es>Servicios</span><span data-en>Services</span></a>
+      <a href="#contacto"><span data-es>Contacto</span><span data-en>Contact</span></a>
+      <button class="lang" type="button" aria-label="Cambiar idioma / Switch language"></button>
+    </nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <div>
+      <h1><span data-es>Sus impuestos, hechos bien y a tiempo.</span><span data-en>Your taxes, done right and on time.</span></h1>
+      <p class="lead"><span data-es>Preparamos declaraciones personales y de negocios en Miami, FL desde 2006. Le atendemos en español o en inglés, en persona o a distancia.</span><span data-en>Personal and business tax returns in Miami, FL since 2006. We help you in Spanish or English, in person or remotely.</span></p>
+      <div class="actions">
+        <a class="btn primary" href="#contacto"><span data-es>Reservar cita</span><span data-en>Book an appointment</span></a>
+        <a class="btn ghost" href="tel:+17864311856"><span data-es>Llamar</span><span data-en>Call</span> (786) 431-1856</a>
+      </div>
+    </div>
+    <div class="form" aria-hidden="true">
+      <div class="head"><strong><span data-es>Su declaración 2026</span><span data-en>Your 2026 return</span></strong><span>A and B Tax Miami</span></div>
+      <div class="line"><span class="n">1</span><span class="q"><span data-es>Documentos recibidos</span><span data-en>Documents received</span></span><span class="a">W-2, 1099 ✓</span></div>
+      <div class="line"><span class="n">2</span><span class="q"><span data-es>Créditos revisados</span><span data-en>Credits reviewed</span></span><span class="a">EITC, CTC ✓</span></div>
+      <div class="line"><span class="n">3</span><span class="q"><span data-es>Revisión con usted</span><span data-en>Reviewed with you</span></span><span class="a">✓</span></div>
+      <div class="line"><span class="n">4</span><span class="q"><span data-es>Enviada al IRS</span><span data-en>E-filed with the IRS</span></span><span class="a">✓</span></div>
+      <div class="stamp"><span data-es>LISTA</span><span data-en>FILED</span></div>
+    </div>
+  </div>
+
+  <section id="servicios">
+    <h2><span data-es>Lo que hacemos por usted</span><span data-en>What we do for you</span></h2>
+    <div class="services">
+      <div class="svc"><h3><span data-es>Impuestos personales</span><span data-en>Personal taxes</span></h3><p><span data-es>W-2, 1099, dependientes y todos los créditos que le corresponden.</span><span data-en>W-2, 1099, dependents and every credit you qualify for.</span></p></div>
+      <div class="svc"><h3><span data-es>Negocios y self-employed</span><span data-en>Business &amp; self-employed</span></h3><p><span data-es>Schedule C, LLC, corporaciones y pagos estimados.</span><span data-en>Schedule C, LLCs, corporations and estimated payments.</span></p></div>
+      <div class="svc"><h3><span data-es>ITIN y cartas del IRS</span><span data-en>ITIN &amp; IRS letters</span></h3><p><span data-es>Solicitud y renovación de ITIN, y respuesta a avisos del IRS.</span><span data-en>ITIN applications and renewals, and replies to IRS notices.</span></p></div>
+    </div>
+  </section>
+  </main>
+</div>
+
+<section class="bring">
+  <div class="wrap cols">
+    <div>
+      <h2><span data-es>Qué traer a su cita</span><span data-en>What to bring</span></h2>
+      <p><span data-es>Con esto terminamos en una sola visita. Si le falta algo, igual venga: lo resolvemos juntos.</span><span data-en>With these we finish in one visit. Missing something? Come anyway and we'll sort it out together.</span></p>
+    </div>
+    <ul>
+      <li><span data-es>Identificación con foto</span><span data-en>Photo ID</span></li>
+      <li><span data-es>Seguro social o ITIN de cada persona</span><span data-en>SSN or ITIN for everyone</span></li>
+      <li>W-2 / 1099</li>
+      <li><span data-es>Declaración del año pasado</span><span data-en>Last year's return</span></li>
+      <li><span data-es>Formulario 1095 (seguro médico)</span><span data-en>Form 1095 (health insurance)</span></li>
+      <li><span data-es>Cuenta bancaria para el reembolso</span><span data-en>Bank account for your refund</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap">
+  <section>
+    <h2><span data-es>Cómo funciona</span><span data-en>How it works</span></h2>
+    <div class="steps">
+      <div class="step"><h3><span data-es>Reserve su cita</span><span data-en>Book your visit</span></h3><p><span data-es>Por teléfono, WhatsApp o el formulario de abajo.</span><span data-en>By phone, WhatsApp or the form below.</span></p></div>
+      <div class="step"><h3><span data-es>Revisamos sus papeles</span><span data-en>We review your papers</span></h3><p><span data-es>Le explicamos cada número antes de enviar nada.</span><span data-en>We explain every number before anything is filed.</span></p></div>
+      <div class="step"><h3><span data-es>Enviamos y le avisamos</span><span data-en>We file and keep you posted</span></h3><p><span data-es>Envío electrónico al IRS y seguimiento de su reembolso.</span><span data-en>E-file with the IRS and track your refund.</span></p></div>
+    </div>
+  </section>
+
+  
+
+  <section id="contacto" class="contact">
+    <div>
+      <h2><span data-es>Visítenos o escríbanos</span><span data-en>Visit or message us</span></h2>
+      <dl>
+        <dt><span data-es>Dirección</span><span data-en>Address</span></dt><dd>2200 SW 16th St, Suite 210, Miami, FL 33145</dd>
+        <dt><span data-es>Teléfono</span><span data-en>Phone</span></dt><dd><a href="tel:+17864311856">(786) 431-1856</a></dd>
+        
+      </dl>
+    </div>
+    <form class="book" onsubmit="event.preventDefault();this.querySelector('button').textContent=document.documentElement.lang==='en'?'Request sent':'Solicitud enviada'">
+      <label><span data-es>Nombre</span><span data-en>Name</span><input name="name" autocomplete="name" required></label>
+      <label><span data-es>Teléfono</span><span data-en>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+      <label><span data-es>Tipo de declaración</span><span data-en>Return type</span>
+        <select name="type"><option>Personal</option><option>Negocio / Business</option><option>ITIN</option></select></label>
+      <button type="submit"><span data-es>Pedir cita</span><span data-en>Request appointment</span></button>
+    </form>
+  </section>
+</div>
+
+<footer><div class="wrap">© 2026 A and B Tax Miami · Miami, FL</div></footer>
+
+<script>
+const b=document.querySelector('.lang');const set=()=>b.textContent=document.documentElement.lang==='en'?'ES':'EN';set();
+b.addEventListener('click',()=>{document.documentElement.lang=document.documentElement.lang==='en'?'es':'en';set()});
+</script>
+</body>
+</html>
